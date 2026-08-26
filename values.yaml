@@ -1,15 +1,11 @@
 replicaCount: 1
-
 image:
-  repository: ghcr.io/openrundev/openrun
-  tag: ""
+  repository: cellregistry.india.airtel.itm/iptv/ateme/openrundev/openrun
+  tag: "0.19.2"
   pullPolicy: IfNotPresent
-
-# Pull secrets applied to the OpenRun server pod, covering the server image
-# and the bindings.images provider init containers. Example:
-#   imagePullSecrets:
-#     - name: my-registry-secret
-imagePullSecrets: []
+  
+imagePullSecrets:
+   - name: iptv-iptv-prod-cellregistry-pull-secret
 
 nameOverride: ""
 fullnameOverride: ""
@@ -17,15 +13,13 @@ fullnameOverride: ""
 serviceAccount:
   create: true
   name: ""
-
 rbac:
   create: true
   clusterWide: true
   extraRules: []
-
 service:
-  type: LoadBalancer
-
+  type: NodePort
+  
 livenessProbe:
   enabled: true
   initialDelaySeconds: 20
@@ -112,7 +106,7 @@ postgres:
   clusterName: openrun-db
   replicaCount: 1
   image:
-    repository: postgres
+    repository: cellregistry.india.airtel.itm/iptv/ateme/postgres
     tag: "16.4"
     pullPolicy: IfNotPresent
   service:
@@ -125,7 +119,7 @@ postgres:
     accessModes:
       - ReadWriteOnce
     size: 20Gi
-    storageClassName: ""
+    storageClassName: "reclaimpolicy-delete"
   resources: {}
   annotations: {}
   podAnnotations: {}
@@ -175,7 +169,7 @@ dbInit:
   waitForJob: true
   waitTimeoutSeconds: 600
   waitImage:
-    repository: curlimages/curl
+    repository: cellregistry.india.airtel.itm/iptv/ateme/curlimages/curl
     tag: "8.6.0"
     pullPolicy: IfNotPresent
 
