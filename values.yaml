@@ -304,7 +304,7 @@ registry:
   # use an external registry service or an existing Harbor deployment.
   enabled: false
   image:
-    repository: registry
+    repository: cellregistry.india.airtel.itm/iptv/ateme/registry
     tag: "2.8.3"
     pullPolicy: IfNotPresent
   service:
